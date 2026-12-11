@@ -146,7 +146,7 @@ curl http://127.0.0.1:3000/hello
 | Docs | `RUSTDOCFLAGS="-D warnings" cargo doc --no-deps` |
 | Test | `cargo test` |
 | Coverage | `cargo llvm-cov --summary-only` |
-| Proofs | `VERUS=/path/to/verus verification/verify.sh` |
+| Proofs | `cargo xtask verus` (`VERUS` and `VERUS_Z3_PATH` select a local build) |
 
 To use the pre-commit hook, type `git config core.hooksPath .githooks`.
 

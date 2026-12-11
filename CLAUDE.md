@@ -22,7 +22,7 @@ an Autumn app on AWS Lambda. Design: loopback proxy
 | `src/activation.rs` | When to start; Lambda env check; concurrency. |
 | `src/error.rs` | `PluginError`. |
 | `verification/core.rs` | Verus model and proofs of the pure core. |
-| `verification/verify.sh` | Runs the proofs. |
+| `cargo xtask verus` | Builds the pinned Verus and runs the proofs. |
 | `tests/` | Unit, property, proxy, readiness, and end-to-end tests. |
 | `examples/hello.rs` | Full app. The end-to-end tests run it. |
 
@@ -33,7 +33,7 @@ an Autumn app on AWS Lambda. Design: loopback proxy
 - Process: SPEC, PROOF, RED, GREEN, REFACTOR. Write a test for each behavior.
 - To change a pure function that has a Verus twin:
   1. Change the twin in `verification/core.rs`.
-  2. Run `verification/verify.sh`.
+  2. Run `cargo xtask verus`.
   3. Update `tests/spec_conformance.rs`.
 - Before a commit, run `cargo fmt`, `cargo clippy --all-targets -- -D warnings`,
   `RUSTDOCFLAGS="-D warnings" cargo doc --no-deps`, and `cargo test`.
@@ -52,3 +52,7 @@ an Autumn app on AWS Lambda. Design: loopback proxy
   `AUTUMN_SECURITY__TRUSTED_HOSTS__HOSTS`.
 - Autumn `RequestIdLayer` ignores the incoming `x-request-id`. The plugin
   uses `lambda-runtime-aws-request-id`.
+
+## Tasks
+
+CI runs each gate through `cargo xtask <task>` (`xtask/src/repo.rs`). `cargo xtask list` shows the commands. `cargo xtask ci` runs all CI tasks in order. A new CI step is a task plus one `run: cargo xtask <task>` line. Do not put logic in the YAML.
